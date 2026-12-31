@@ -1,0 +1,42 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "license": "MIT",
+  "id": "nekonuo.java-routes",
+  "name": "%plugin.name%",
+  "version": "1.0.2",
+  "winc": ">=0.4.0",
+  "description": "%plugin.description%",
+  "categories": ["languages", "tools"],
+  "permissions": [
+    { "kind": "process", "command": "python3" },
+    { "kind": "process", "command": "python" },
+    { "kind": "file", "scope": "all" }
+  ],
+  "main": {
+    "command": {
+      "macos": "python3 -I -B ${plugin:dir}/main.py",
+      "windows": "python -I -B ${plugin:dir}/main.py"
+    },
+    "platforms": ["macos", "windows"],
+    "files": ["routes.py"]
+  },
+  "contributes": {
+    "pages": [
+      { "id": "routes", "title": "%page.title%", "icon": "winc:search" }
+    ],
+    "buttons": [
+      {
+        "command": "page:nekonuo.java-routes.routes",
+        "where": "tabBar",
+        "title": "%page.title%",
+        "icon": "winc:search"
+      }
+    ],
+    "keybindings": [
+      { "key": "alt+cmd+r", "command": "page:nekonuo.java-routes.routes", "platforms": ["macos"] },
+      { "key": "ctrl+alt+r", "command": "page:nekonuo.java-routes.routes", "platforms": ["windows"] }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.name": "REST Services",
+  "plugin.description": "按 URL、HTTP 请求方式、类名或方法名搜索 Java 项目中的 Spring MVC 接口，跳转到 Controller 方法。",
+  "page.title": "REST Services",
+  "hint": "输入 GET /users/42、完整 URL、类名或方法名",
+  "refresh": "刷新",
+  "unavailable": "无法在当前项目中打开该 Java 文件，请刷新接口列表后重试。",
+  "scanning": "正在扫描 Java 文件…",
+  "folder": "请打开本地 Java 项目文件夹，再搜索接口。",
+  "empty": "未找到 Spring 接口。请保存 Java 文件后刷新。",
+  "none": "没有匹配的接口。试试更短的路径，或按 Esc 清空。",
+  "skipped": "已跳过 {0} 个无法读取或过大的文件或目录。",
+  "count": "第 {0}–{1} 条，共 {2} 条",
+  "keys": "↑ ↓ 选择   回车打开   Esc 清空",
+  "previous": "上一页",
+  "next": "下一页"
+}

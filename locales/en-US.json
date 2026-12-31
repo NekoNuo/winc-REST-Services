@@ -1,0 +1,17 @@
+{
+  "plugin.name": "REST Services",
+  "plugin.description": "Search Spring MVC endpoints in Java projects by URL, HTTP method or name and jump to the controller method.",
+  "page.title": "REST Services",
+  "hint": "GET /users/42, URL, controller or method",
+  "refresh": "Refresh",
+  "unavailable": "Cannot open this Java file in the current project. Refresh the endpoint list and try again.",
+  "scanning": "Scanning Java files…",
+  "folder": "Open a local Java project folder to search its controllers.",
+  "empty": "No Spring routes found. Save your Java files and refresh.",
+  "none": "No matching endpoints. Try a shorter path or press Esc to clear.",
+  "skipped": "Skipped {0} unreadable or oversized files or directories.",
+  "count": "{0}–{1} of {2} matches",
+  "keys": "↑ ↓ to select   Enter to open   Esc to clear",
+  "previous": "Previous",
+  "next": "Next"
+}
