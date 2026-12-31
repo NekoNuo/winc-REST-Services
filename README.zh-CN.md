@@ -6,8 +6,8 @@ REST Services 是 Winc 的 **Java 接口搜索插件**，适用于使用 Spring 
 
 ## 安装
 
-1. 安装 Winc 0.4.0 或更高版本和 Python 3.9 或更高版本。macOS 用 `python3 --version` 检查，Windows 用 `python --version` 检查。确保 Winc 能通过 PATH 启动对应命令。插件只用 Python 标准库。
-2. 在 Winc 的「设置 → 插件 → 添加插件」中选择 ZIP，或直接选择 `plugins/java-routes` 文件夹。升级时选择替换 ID 为 `nekonuo.java-routes` 的旧版插件。
+1. 安装 Winc 0.4.0 或更高版本（支持 macOS 和 Windows）和 Python 3.9 或更高版本。macOS 用 `python3 --version` 检查，Windows 用 `python --version` 检查。确保 Winc 能通过 PATH 启动对应命令。插件只用 Python 标准库。
+2. 在 Winc 的「设置 → 插件 → 添加插件」中选择 ZIP，或直接选择本仓库文件夹。升级时选择替换 ID 为 `nekonuo.java-routes` 的旧版插件。
 3. 启用 **REST Services**，确认 Python 启动权限和文件权限。
 4. 打开本地 Java 项目文件夹。点击标签栏的搜索图标，或使用下列快捷键打开 **REST Services**。
 
@@ -29,15 +29,36 @@ REST Services 是 Winc 的 **Java 接口搜索插件**，适用于使用 Spring 
 | `ordercontroller detail` | 用空格组合多个关键词，忽略大小写 |
 | `POST` | 查看 POST 和未限定请求方式的 ANY 接口 |
 
-输入时实时筛选。用 ↑ ↓ 选择，回车或点击结果打开源码，Esc 清空。每页显示 40 条结果。相同路径下的不同方法会分别列出。打开页面时开始扫描，收到 Java 文件保存或变更通知后重新扫描，也可点击「刷新」。
+输入时实时筛选。用 ↑ ↓ 选择，回车或点击结果打开源码，Esc 清空。每页显示 40 条结果，超过一页时可用「上一页」「下一页」翻页。每条结果显示请求方式、路径、处理方法和文件位置。打开页面时开始扫描，收到 Java 文件保存或变更通知后重新扫描，也可点击「刷新」。
 
 ## 识别范围
 
-- 读取主工作区和附加本地文件夹里已保存的 UTF-8 Java 源码，递归扫描多个模块，跳过符号链接、Windows 目录联接、常见构建输出和依赖目录。索引只放在内存中。插件不修改项目文件，也不发送网络请求。
+- 读取主工作区和附加本地文件夹里已保存的 UTF-8 Java 源码，递归扫描多个模块，跳过符号链接、Windows 目录联接、`node_modules` 等依赖目录，以及 `target`、`build`、`out`、`.gradle`、`.idea`、`.git` 等构建输出和工具目录。索引只放在内存中。插件不修改项目文件，也不发送网络请求。
 - 识别 `@RestController`、`@Controller`、名称以 Controller 结尾或具有类级映射的类型，排除直接标注 `@FeignClient` 的类型。支持 `@RequestMapping` 及 Get、Post、Put、Patch、Delete 五种快捷映射，组合类与方法上的 `value`、`path`、路径数组和请求方式。
 - 静态分析可识别同文件内简单的 `final String` 字面量和拼接。跨文件常量和配置占位符会保留在结果中。不会计算运行时前缀、继承关系或自定义组合注解。匹配实际 URL 时，将整个路径段的 `{变量}` 当作一个非空段，忽略变量的正则限制。
 - 文件超过 2 MiB、单个文件展开超过 10,000 条接口或无法读取时，界面会提示跳过数量。暂不支持 SSH 远程目录和未保存的编辑。
 
+## 项目结构
+
+| 路径 | 用途 |
+| --- | --- |
+| `plugin.json` | Winc 插件清单：插件 ID `nekonuo.java-routes`、版本、权限、页面、标签栏按钮和快捷键 |
+| `main.py` | 页面界面与 Winc 消息处理 |
+| `routes.py` | Java 注解解析、目录扫描和搜索 |
+| `locales/` | 英文和简体中文界面文案 |
+| `CHANGELOG.md` | 版本更新记录 |
+| `README.md`、`README.zh-CN.md` | 说明文档 |
+| `LICENSE` | MIT 许可证 |
+
 ## 本地验证
 
-从仓库根目录运行 `python3 -B -m unittest discover -s tests -p test_java_routes.py`。在 Winc 里打开 `tests/fixtures/java-routes`，确保 `OrderController.java` 尚未打开。搜索 `GET /api/orders/42` 并按回车，应打开新标签并定位到第 9 行。回到搜索页，搜索 `DELETE /api/orders/42` 并点击结果，应在同一源码标签中定位到第 17 行。
+从仓库根目录运行：
+
+- `winc plugin check .` 检查插件清单和目录结构。
+- `winc plugin pack .` 生成可安装的 ZIP。
+
+手工验证：在 Winc 中打开本地 Spring 项目，打开 **REST Services**，搜索 `GET /api/orders/42` 之类的接口并按回车，应打开新标签并定位到处理方法所在行。回到搜索页，点击同一文件中的另一条结果，应在已打开的源码标签中定位到对应方法。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
